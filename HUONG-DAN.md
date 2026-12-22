@@ -19,17 +19,17 @@ Nhạc nền: thêm file `nhac/nhac-nen.mp3` (phát khi khách bấm "Mở thi�
 ## 3. Đưa lên mạng miễn phí (truy cập bằng wifi / 4G)
 **Cách nhanh nhất — Netlify Drop**
 1. Vào https://app.netlify.com/drop, đăng ký tài khoản miễn phí.
-2. Kéo thả **cả thư mục `thiep-cuoi-minimal`** vào trang.
+2. Kéo thả **cả thư mục thiệp** vào trang.
 3. Nhận link dạng `https://ten-ngau-nhien.netlify.app` → *Site configuration → Change site name*
    để đổi thành ví dụ `https://khanh-quynhanh-wedding.netlify.app`.
 4. Sửa thiệp xong: vào *Deploys* và kéo thả thư mục lần nữa.
 
-Thiệp này đang chạy trên GitHub Pages: https://trungiot.github.io/thiep-cuoi-minimal/
+Thiệp này đang chạy trên GitHub Pages: https://trungiot.github.io/trung-huong/
 
 ## 4. Gửi thiệp có tên từng khách
 Dùng một mẫu link, gửi cho ai thì sửa tên ở cuối link. Dùng dấu gạch nối `-` thay cho dấu cách:
-- Khách nhà trai: `https://trungiot.github.io/thiep-cuoi-minimal/?k=Anh-Cường-và-gia-đình`
-- Khách nhà gái: `https://trungiot.github.io/thiep-cuoi-minimal/?g=Cô-Lan-và-gia-đình`
+- Khách nhà trai: `https://trungiot.github.io/trung-huong/?k=Anh-Cường-và-gia-đình`
+- Khách nhà gái: `https://trungiot.github.io/trung-huong/?g=Cô-Lan-và-gia-đình`
 - Không ghi tên: `.../` (nhà trai) hoặc `.../?g` (nhà gái) → thiệp ghi "Quý khách".
 
 Tên hiện ở dòng "Kính gửi" trên bìa và trên tấm thiệp mời khi mở thư.
