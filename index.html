@@ -881,6 +881,10 @@ img.tl-la,img.tl-hoa,img.tt-la,img.tt-hoa,img.lt-hoa{height:auto;transform:none;
 /* màn mở đầu đã ẩn thì không nhận cú bấm nữa (kể cả lớp thiệp mời bên trong) */
 .bia.mo,.bia.mo *{pointer-events:none!important}
 .bia2.mo .san-khau{visibility:hidden}
+
+/* hộp xác nhận tham dự: tên khách lấy theo link */
+.xn-moi{margin:0 0 4px;text-align:center;font:italic 400 15px/1.6 var(--ten);color:var(--nau2)}
+.xn-moi b{display:block;margin:4px 0 2px;font:400 30px/1.2 "Alex Brush",var(--but2);font-style:normal;color:var(--nau)}
 </style>
 </head>
 <body class="khoa">
@@ -1077,9 +1081,9 @@ img.tl-la,img.tl-hoa,img.tt-la,img.tt-hoa,img.lt-hoa{height:auto;transform:none;
   <div class="noi-dung">
     <h3 id="tdXN" class="dau-hop">XÁC NHẬN THAM DỰ</h3>
     <form id="formXN">
-      <input name="ten" required maxlength="60" placeholder="Tên của bạn" aria-label="Tên của bạn">
-      <label>Số người tham dự (gồm cả bạn)<input name="soNguoi" type="number" min="1" max="20" value="1" required></label>
-      <button class="nut-do" type="submit">Gửi</button>
+      <p class="xn-moi" id="xnMoi" hidden>Gia đình trân trọng kính mời<b id="xnTen"></b>đến chung vui cùng chúng tôi.</p>
+      <input name="ten" id="xnNhap" required maxlength="60" placeholder="Tên của bạn" aria-label="Tên của bạn">
+      <button class="nut-do" type="submit">Đồng ý tham dự</button>
       <button class="nut-phu" type="button" data-dong>Đóng</button>
       <div class="bao" id="baoXN" role="status"></div>
     </form>
@@ -1609,7 +1613,7 @@ if (C.dressCode && C.dressCode.length) $("mauAo").innerHTML = C.dressCode.map(c 
 const luu = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const doc = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 async function gui(loai, du){
-  const goi = { loai, ...du, link: (C.benGai ? "Nhà gái · " : "") + ((khach && khach.length < 60) ? khach : ""), luc: new Date().toLocaleString("vi-VN") };
+  const goi = { loai, ...du, khach: (khach && khach.length < 60) ? khach : "", ben: C.benGai ? "gai" : "trai", link: (C.benGai ? "Nhà gái · " : "") + ((khach && khach.length < 60) ? khach : ""), luc: new Date().toLocaleString("vi-VN") };
   if (!C.googleSheet) return true;
   try { await fetch(C.googleSheet, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(goi) }); return true; }
   catch (e) { return false; }
@@ -1619,11 +1623,14 @@ $("formXN").addEventListener("submit", async e => {
   set("baoXN", "Đang gửi…");
   const ok = await gui("xacnhan", d);
   luu("thiep_xn", d);
-  set("baoXN", ok ? `Cảm ơn ${d.ten}! Gia đình đã ghi nhận ${d.soNguoi} người tham dự.` : "Chưa gửi được, bạn thử lại giúp nhé.");
+  set("baoXN", ok ? `Cảm ơn ${d.ten}! Gia đình đã ghi nhận bạn sẽ đến chung vui.` : "Chưa gửi được, bạn thử lại giúp nhé.");
   if (ok) setTimeout(() => $("hopXN").classList.remove("mo"), 2200);
 });
 const hopXN = $("hopXN");
-document.querySelectorAll("[data-xn]").forEach(b => b.addEventListener("click", () => { set("baoXN", ""); hopXN.classList.add("mo"); hopXN.querySelector("input").focus(); }));
+/* Link có tên khách: hiện sẵn tên, không cần nhập. Không có tên thì để khách tự gõ. */
+if (khach && khach.length < 60) { $("xnMoi").hidden = false; set("xnTen", khach); $("xnNhap").type = "hidden"; $("xnNhap").value = khach; }
+document.querySelectorAll("[data-xn]").forEach(b => b.addEventListener("click", () => { set("baoXN", ""); hopXN.classList.add("mo");
+  (hopXN.querySelector('input:not([type="hidden"])') || hopXN.querySelector(".nut-do")).focus(); }));
 hopXN.addEventListener("click", e => { if (e.target === hopXN || e.target.closest("[data-dong]")) hopXN.classList.remove("mo"); });
 
 const MAU_LC = C.loiChucMau.map(([ten, luc, loi]) => { const [d, t] = luc.split(" "), [yy, mm, dd] = d.split("-");
@@ -1638,6 +1645,7 @@ const GOI_Y = [
   "Chúc tình yêu của hai bạn mãi nồng nàn như ngày đầu, thêm hiểu nhau mỗi ngày."
 ];
 let goiY = -1;
+if (khach && khach.length < 60 && $("formLC").ten && !$("formLC").ten.value) $("formLC").ten.value = khach;
 $("goiY").addEventListener("click", () => { let i; do i = INT(Math.random() * GOI_Y.length); while (i === goiY); goiY = i; $("formLC").loi.value = GOI_Y[i]; });
 let dsLC = [...doc("thiep_lc", []), ...MAU_LC];
 const veLC = () => $("dsLC").innerHTML = dsLC.length
