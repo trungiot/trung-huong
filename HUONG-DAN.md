@@ -35,22 +35,18 @@ Dùng một mẫu link, gửi cho ai thì sửa tên ở cuối link. Dùng dấ
 Tên hiện ở dòng "Kính gửi" trên bìa và trên tấm thiệp mời khi mở thư.
 `g=` tự chuyển sang bản nhà gái (Lễ Vu Quy, giờ và địa chỉ nhà gái).
 
-## 5. Nhận xác nhận tham dự & lời chúc vào Google Sheet
-Chưa làm bước này thì lời chúc/xác nhận **chỉ lưu trên máy của khách**, hai bạn không nhận được.
+## 5. Xác nhận tham dự & lời chúc vào Google Sheet
+Thiệp gửi về file Google Trang tính "wedding_gaube&gaubeo":
+https://docs.google.com/spreadsheets/d/1tPxcAQmIf6iz0TfQKTXiVgShQsWKfEmnZ9QaLc79eM4/edit
 
-1. Tạo một Google Sheet mới (ví dụ "Thiệp cưới Trung & Hường").
-2. *Tiện ích mở rộng → Apps Script*, xoá code mẫu, dán toàn bộ file `google-apps-script.js`, bấm **Lưu**.
-3. Ở thanh trên cùng chọn hàm **taoBang** → bấm **Chạy** → cấp quyền cho tài khoản của bạn.
-   (Google sẽ cảnh báo "ứng dụng chưa được xác minh" vì đây là script của chính bạn: chọn *Nâng cao → Đi tới… → Cho phép*.)
-4. *Triển khai → Tùy chọn triển khai mới → Ứng dụng web*; Thực thi bằng: **Tôi**; Ai có quyền truy cập: **Bất kỳ ai** → Triển khai.
-5. Copy link kết thúc bằng `/exec`, dán vào `googleSheet: "..."` trong `index.html`, rồi đưa thiệp lên mạng lại.
+- Khách bấm **Đồng ý tham dự** → trang `Danh_Sach_Khach_Moi`: cột "Xác nhận (RSVP)" của đúng người
+  (theo tên trong link `?k=` / `?g=`) đổi thành **Tham dự**, cột "Tình trạng thiệp" thành "Đã gửi".
+  Tên không có trong danh sách thì được thêm vào dòng trống đầu tiên.
+- Mọi lượt xác nhận được ghi thêm vào trang `Xac_Nhan_Tu_Thiep` để đối chiếu.
+- Lời chúc lưu ở trang `Loi_Chuc`; bỏ tích "Hiện trên thiệp" để ẩn một lời chúc.
 
-Sheet gồm 3 trang:
-- **Tổng hợp**: số lượt xác nhận, tổng số người sẽ đến, số lời chúc, người gửi gần nhất.
-- **Xác nhận tham dự**: STT · Thời gian · Họ tên · Số người · Mời qua link (tên trong `?k=` / `?g=`) · Ghi chú của gia đình (cột để bạn tự ghi: xếp bàn, đã gọi…).
-- **Lời chúc**: STT · Thời gian · Người chúc · Lời chúc · ô tích **Hiện trên thiệp** (bỏ tích để ẩn lời chúc khỏi thiệp).
-
-Mỗi khi khách bấm Gửi trên thiệp, một dòng mới tự thêm vào. Sửa script sau này thì phải *Triển khai → Quản lý → Chỉnh sửa → Phiên bản mới* để áp dụng.
+Script nằm trong dự án Apps Script của tài khoản trungnt.iot (code trong `google-apps-script.js`).
+Sửa script xong phải *Triển khai → Quản lý các tùy chọn triển khai → Chỉnh sửa → Phiên bản mới* để áp dụng.
 
 ## 6. Vị trí nhà
 - Vị trí tiệc: sửa `toaDo` (vĩ độ,kinh độ) và `linkMap` trong `tiec`. Ảnh nhà: `anh/nha.jpg`.

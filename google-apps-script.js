@@ -22,8 +22,8 @@
  *         khách "Anh Tú" (nhà trai) → https://trungiot.github.io/trung-huong/?k=Anh-Tú
  */
 
-// Để "" khi dán script qua Tiện ích mở rộng → Apps Script của chính file Google Trang tính.
-const SHEET_ID = "";
+// ID của file Google Trang tính "wedding_gaube&gaubeo" (đoạn giữa /d/ và /edit). Để "" nếu dán script qua Tiện ích → Apps Script của chính file.
+const SHEET_ID = "1tPxcAQmIf6iz0TfQKTXiVgShQsWKfEmnZ9QaLc79eM4";
 function bang_() { return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet(); }
 
 const TEN = { ds: "Danh_Sach_Khach_Moi", loiChuc: "Loi_Chuc", nhatKy: "Xac_Nhan_Tu_Thiep" };
