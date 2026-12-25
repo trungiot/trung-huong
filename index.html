@@ -1658,7 +1658,7 @@ $("formLC").addEventListener("submit", async e => {
   const moi = { ten: d.ten.trim(), loi: d.loi.trim(), luc: new Date().toLocaleString("vi-VN") };
   set("baoLC", "Đang gửi…");
   const ok = await gui("loichuc", moi);
-  if (ok) { dsLC.unshift(moi); luu("thiep_lc", [moi, ...doc("thiep_lc", [])].slice(0, 20)); veLC(); f.reset(); set("baoLC", "Cảm ơn lời chúc của bạn ❤"); }
+  if (ok) { dsLC.unshift(moi); luu("thiep_lc", [moi, ...doc("thiep_lc", [])].slice(0, 20)); veLC(); f.reset(); if (khach && khach.length < 60) f.ten.value = khach; set("baoLC", "Cảm ơn lời chúc của bạn ❤"); }
   else set("baoLC", "Chưa gửi được, bạn thử lại giúp nhé.");
 });
 
